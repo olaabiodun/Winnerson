@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Winnerson Network</title>
+  <meta name="description" content="Read how Winnerson Network collects, uses, and protects your personal information on the DUFUHS campus superapp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3E2F28; --primary-lt: #F9F7F5; --secondary: #826A56;
+      --accent: #2A221C; --bg: #F5F5F7; --white: #FFFFFF;
+      --text: #1A1A1A; --text-sub: #525252; --text-muted: #8B8B8B;
+      --border: #E4E4E4; --border-lt: #EEEEEE;
+      --radius: 14px; --radius-lg: 20px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--white); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+    /* NAV */
+    .nav { position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 58px; display: flex; align-items: center; }
+    .nav-inner { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { text-decoration: none; }
+    .logo-text { font-size: 0.9rem; font-weight: 900; letter-spacing: 0.04em; color: var(--accent); }
+    .logo-text span { color: var(--secondary); font-weight: 400; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); transition: color 0.18s, border-color 0.18s; }
+    .back-link:hover { color: var(--primary); border-color: var(--secondary); }
+    .back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* PAGE */
+    .page { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .page-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 12px; }
+    .page-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; }
+    .page-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; }
+    .divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+    /* CONTENT */
+    .toc { background: var(--bg); border: 1px solid var(--border-lt); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 40px; }
+    .toc-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .toc-list a { font-size: 0.82rem; font-weight: 500; color: var(--text-sub); text-decoration: none; transition: color 0.15s; }
+    .toc-list a:hover { color: var(--primary); }
+    .toc-list a::before { content: '—  '; color: var(--border); }
+
+    .section { margin-bottom: 40px; }
+    .section-heading { font-size: 1.05rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; padding-top: 8px; }
+    .section p { font-size: 0.88rem; color: var(--text-sub); line-height: 1.8; margin-bottom: 12px; }
+    .section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding-left: 4px; }
+    .section ul li { font-size: 0.88rem; color: var(--text-sub); line-height: 1.7; padding-left: 18px; position: relative; }
+    .section ul li::before { content: '·'; position: absolute; left: 4px; color: var(--secondary); font-weight: 800; }
+
+    .highlight-box { background: var(--primary-lt); border: 1px solid rgba(130,106,86,0.2); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+    .highlight-box p { color: var(--text-sub); font-size: 0.85rem; line-height: 1.75; margin: 0; }
+
+    /* FOOTER */
+    .page-footer { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-links-row { display: flex; gap: 16px; }
+    .footer-links-row a { font-size: 0.76rem; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-text">WINNERSON <span>NETWORK</span></div></a>
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <span class="page-label">Legal</span>
+    <h1 class="page-title">Privacy Policy</h1>
+    <p class="page-meta">Last updated: June 6, 2026 &nbsp;·&nbsp; Effective immediately</p>
+
+    <div class="divider"></div>
+
+    <nav class="toc" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <ol class="toc-list">
+        <li><a href="#s1">Information We Collect</a></li>
+        <li><a href="#s2">How We Use Your Information</a></li>
+        <li><a href="#s3">Information Sharing</a></li>
+        <li><a href="#s4">Data Storage &amp; Security</a></li>
+        <li><a href="#s5">Your Rights &amp; Choices</a></li>
+        <li><a href="#s6">Cookies &amp; Tracking</a></li>
+        <li><a href="#s7">Children's Privacy</a></li>
+        <li><a href="#s8">Changes to This Policy</a></li>
+        <li><a href="#s9">Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <div class="highlight-box">
+      <p>Winnerson Network ("we", "our", or "us") operates the campus superapp exclusively for the David Umahi Federal University of Health Sciences (DUFUHS). We are committed to protecting your privacy and handling your data transparently. This policy explains how we collect, use, and safeguard your personal information when you use our platform.</p>
+    </div>
+
+    <div class="section" id="s1">
+      <div class="section-heading">1. Information We Collect</div>
+      <p>When you create an account or use Winnerson Network, we collect the following categories of information:</p>
+      <ul>
+        <li><strong>Account Information:</strong> Your full name, email address, password (encrypted), phone number, state, and campus address.</li>
+        <li><strong>Role-Specific Data:</strong> For restaurant owners — business name, bank account details, and menu listings. For bus drivers — vehicle model, license plate number, and route history.</li>
+        <li><strong>Transaction Data:</strong> Order history, food items purchased, ticket bookings, seat numbers, booking references, payment method details (last 4 digits and card brand only — no full card numbers are stored).</li>
+        <li><strong>Usage Data:</strong> Pages viewed, features used, search queries, filter preferences, and session timestamps.</li>
+        <li><strong>Favorites &amp; Preferences:</strong> Saved restaurants, favorited dishes, saved transit routes, and notification preferences.</li>
+        <li><strong>Device Information:</strong> Device type, operating system, and app version for diagnostics and bug resolution.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s2">
+      <div class="section-heading">2. How We Use Your Information</div>
+      <p>We use collected data strictly to operate, improve, and personalize the Winnerson Network experience:</p>
+      <ul>
+        <li>Process and fulfill food orders between customers and campus restaurants.</li>
+        <li>Facilitate bus seat bookings and generate boarding tickets with unique references.</li>
+        <li>Send real-time push notifications for order status updates (Placed → Preparing → Ready → Delivered).</li>
+        <li>Enable restaurant owners to track revenue, manage menus, and request earnings withdrawals.</li>
+        <li>Allow bus drivers to manage passenger rosters and update trip statuses.</li>
+        <li>Enable administrators to monitor platform health, approve payouts, and manage users.</li>
+        <li>Improve trending food algorithms and service reliability using aggregated, anonymized usage data.</li>
+        <li>Communicate service announcements, updates, and security alerts.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s3">
+      <div class="section-heading">3. Information Sharing</div>
+      <p>We do not sell, rent, or trade your personal information. We share data only in the following limited circumstances:</p>
+      <ul>
+        <li><strong>Within the Platform:</strong> Customer names and phone numbers are shared with restaurant owners only for order fulfillment purposes. Passenger names, seat numbers, and contact details are shared with the assigned bus driver for boarding verification.</li>
+        <li><strong>Payment Processing:</strong> Bank account details (for vendor withdrawals) are handled securely and only transmitted to authorized financial partners during payout processing.</li>
+        <li><strong>Administrative Oversight:</strong> Platform administrators may access user data strictly for compliance, fraud prevention, dispute resolution, and payout approval.</li>
+        <li><strong>Legal Compliance:</strong> We may disclose information if required by applicable Nigerian law, court order, or regulatory authority.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s4">
+      <div class="section-heading">4. Data Storage &amp; Security</div>
+      <p>Your data is stored on secure servers hosted via Railway infrastructure. We implement industry-standard security measures including:</p>
+      <ul>
+        <li>Password hashing using bcryptjs with a salt factor of 10 — your plain-text password is never stored.</li>
+        <li>JWT (JSON Web Token) based authentication for all API requests — tokens are stored securely in device storage and expire automatically.</li>
+        <li>HTTPS encryption for all data in transit between the app and our servers.</li>
+        <li>Role-based access control ensuring users can only access data appropriate to their role (customer, owner, driver, passenger, admin).</li>
+        <li>Password reset via time-limited verification codes sent to registered email addresses.</li>
+      </ul>
+      <div class="highlight-box">
+        <p>While we implement strong security practices, no system is completely immune to security risks. We encourage you to use a strong, unique password and to contact us immediately if you suspect unauthorized access to your account.</p>
+      </div>
+    </div>
+
+    <div class="section" id="s5">
+      <div class="section-heading">5. Your Rights &amp; Choices</div>
+      <p>As a Winnerson Network user, you have the right to:</p>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+        <li><strong>Correction:</strong> Update your name, phone number, address, and profile photo directly in the app under your profile settings.</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and associated data by contacting our support team.</li>
+        <li><strong>Portability:</strong> Request an export of your order history and booking records.</li>
+        <li><strong>Notifications:</strong> Manage push notification preferences from within your account settings.</li>
+        <li><strong>Favorites:</strong> Remove saved dishes and restaurants at any time through the app.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="s6">
+      <div class="section-heading">6. Cookies &amp; Tracking</div>
+      <p>The Winnerson Network mobile app uses AsyncStorage (a local device storage mechanism, not browser cookies) to persist your authentication token and session data between app launches. This allows automatic sign-in when you re-open the app.</p>
+      <p>We do not use third-party advertising cookies or behavioral tracking networks. Any analytics used are aggregated and anonymized solely for platform improvement purposes.</p>
+    </div>
+
+    <div class="section" id="s7">
+      <div class="section-heading">7. Children's Privacy</div>
+      <p>Winnerson Network is designed for use by university students, faculty, staff, and campus business operators — all of whom are expected to be 18 years of age or older. We do not knowingly collect personal information from children under 18. If you believe a minor has created an account, please contact us immediately for removal.</p>
+    </div>
+
+    <div class="section" id="s8">
+      <div class="section-heading">8. Changes to This Policy</div>
+      <p>We may update this Privacy Policy periodically to reflect changes in our practices, technology, or legal requirements. We will notify registered users of material changes via in-app notifications. Continued use of Winnerson Network after changes are posted constitutes acceptance of the updated policy.</p>
+    </div>
+
+    <div class="section" id="s9">
+      <div class="section-heading">9. Contact Us</div>
+      <p>If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please reach out:</p>
+      <ul>
+        <li><strong>Email:</strong> privacy@winnersongroup.com</li>
+        <li><strong>Institution:</strong> David Umahi Federal University of Health Sciences (DUFUHS)</li>
+        <li><strong>Platform:</strong> Winnerson Network, operated by Winnerson Group</li>
+      </ul>
+      <p>We aim to respond to all privacy-related inquiries within 5 business days.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer class="page-footer">
+      <p class="footer-copy">© 2026 Winnerson Group. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html">Home</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>

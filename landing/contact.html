@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Winnerson Network</title>
+  <meta name="description" content="Get in touch with the Winnerson Network team for support, partnerships, or general enquiries about the DUFUHS campus superapp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3E2F28; --primary-lt: #F9F7F5; --secondary: #826A56;
+      --accent: #2A221C; --bg: #F5F5F7; --white: #FFFFFF;
+      --text: #1A1A1A; --text-sub: #525252; --text-muted: #8B8B8B;
+      --border: #E4E4E4; --border-lt: #EEEEEE;
+      --green: #4CAF50; --green-lt: #DCFCE7;
+      --radius: 14px; --radius-lg: 20px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--white); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+    .nav { position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 58px; display: flex; align-items: center; }
+    .nav-inner { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { text-decoration: none; }
+    .logo-text { font-size: 0.9rem; font-weight: 900; letter-spacing: 0.04em; color: var(--accent); }
+    .logo-text span { color: var(--secondary); font-weight: 400; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); transition: color 0.18s, border-color 0.18s; }
+    .back-link:hover { color: var(--primary); border-color: var(--secondary); }
+    .back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* PAGE LAYOUT */
+    .page { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+    .page-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 12px; }
+    .page-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; }
+    .page-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 12px; max-width: 480px; line-height: 1.7; }
+    .divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+    /* GRID */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; margin-top: 40px; align-items: start; }
+
+    /* INFO COLUMN */
+    .info-col { display: flex; flex-direction: column; gap: 12px; }
+    .info-card { background: var(--bg); border: 1px solid var(--border-lt); border-radius: var(--radius); padding: 18px 20px; }
+    .info-card-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .info-card-icon svg { width: 17px; height: 17px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .info-card-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .info-card-val { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .info-card-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; line-height: 1.6; }
+
+    .response-note { background: var(--primary-lt); border: 1px solid rgba(130,106,86,0.2); border-radius: var(--radius); padding: 14px 18px; }
+    .response-note p { font-size: 0.8rem; color: var(--text-sub); line-height: 1.7; }
+    .response-note strong { color: var(--primary); }
+
+    .faq-section { margin-top: 12px; }
+    .faq-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .faq-item { border: 1px solid var(--border-lt); border-radius: var(--radius); overflow: hidden; margin-bottom: 6px; }
+    .faq-q { width: 100%; text-align: left; padding: 13px 16px; background: var(--white); border: none; cursor: pointer; font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: background 0.15s; }
+    .faq-q:hover { background: var(--bg); }
+    .faq-q svg { width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 16px 13px; font-size: 0.8rem; color: var(--text-sub); line-height: 1.7; background: var(--white); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* FORM */
+    .form-col { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .form-title { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .form-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 24px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group.full { grid-column: span 2; }
+    label { font-size: 0.72rem; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+    input, select, textarea {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      font-family: inherit; font-size: 0.84rem; color: var(--text);
+      background: var(--white); outline: none;
+      transition: border-color 0.18s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--secondary); }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B8B8B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+    textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+    .btn-submit {
+      width: 100%; padding: 12px 24px;
+      background: var(--primary); color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; transition: opacity 0.18s, transform 0.14s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { opacity: 0.86; transform: translateY(-1px); }
+
+    .success-msg {
+      display: none; align-items: center; gap: 12px;
+      background: var(--green-lt); border: 1px solid rgba(76,175,80,0.3);
+      border-radius: var(--radius); padding: 14px 18px;
+      margin-top: 12px;
+    }
+    .success-msg.show { display: flex; }
+    .success-msg svg { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .success-msg p { font-size: 0.82rem; color: #2E7D32; font-weight: 600; }
+
+    .page-footer { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 60px; }
+    .footer-links-row { display: flex; gap: 16px; }
+    .footer-links-row a { font-size: 0.76rem; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-text">WINNERSON <span>NETWORK</span></div></a>
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <span class="page-label">Support</span>
+    <h1 class="page-title">Get in touch</h1>
+    <p class="page-sub">Have a question, a partnership idea, or just need help? Our team is here for DUFUHS students, vendors, and drivers.</p>
+
+    <div class="contact-grid">
+
+      <!-- LEFT: Info + FAQ -->
+      <div class="info-col">
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="info-card-label">General &amp; Support</div>
+          <div class="info-card-val">support@winnersongroup.com</div>
+          <div class="info-card-sub">For order issues, booking problems, account help, and general enquiries.</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="info-card-label">Vendor &amp; Partner Enquiries</div>
+          <div class="info-card-val">partners@winnersongroup.com</div>
+          <div class="info-card-sub">For restaurant onboarding, driver registration, and business partnerships.</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="info-card-label">Download the App</div>
+          <div class="info-card-val">Available on iOS &amp; Android</div>
+          <div class="info-card-sub">Scan in the DUFUHS campus environment or download directly via Expo Go.</div>
+        </div>
+
+        <div class="response-note">
+          <p>We typically respond within <strong>1–2 business days</strong>. For urgent order issues, please include your order ID or booking reference (e.g., WP-4839) in your message.</p>
+        </div>
+
+        <div class="faq-section">
+          <div class="faq-title">Common Questions</div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do I cancel or change my order?
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">Orders can be cancelled before the restaurant begins preparation. Once the status changes to "Preparing", the order is binding. Contact support with your order details if you have an urgent issue.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How long does a withdrawal take?
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">Withdrawal requests are reviewed by our admin team and typically processed within 3–5 business days. You'll receive an in-app notification when the status changes to "Completed".</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              My bus driver cancelled the trip — what do I do?
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">If a trip is cancelled by the driver, please contact support immediately with your booking reference. We will coordinate a refund or rebooking depending on seat availability.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do I register my restaurant on the platform?
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">Download the Winnerson Network app, create an account with the "Restaurant Owner" role, and set up your restaurant profile. You can then add your menu, set opening hours, and start receiving orders.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Can I use the app as both a customer and a driver?
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">Each account is assigned one primary role. However, Winnerson Network includes a built-in role switcher that allows you to access different service areas if your account permissions allow it. Contact support for multi-role account configurations.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="form-col">
+        <div class="form-title">Send us a message</div>
+        <div class="form-sub">We'll get back to you as soon as possible.</div>
+
+        <form id="contactForm" onsubmit="submitForm(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Tunde" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" placeholder="Afolayan" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="tunde@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="role">I am a...</label>
+            <select id="role" name="role">
+              <option value="">Select your role</option>
+              <option value="student">Student / Passenger</option>
+              <option value="customer">Food Customer</option>
+              <option value="owner">Restaurant Owner</option>
+              <option value="driver">Bus Driver</option>
+              <option value="other">Other / General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="subject" placeholder="e.g. Order WP-4839 not delivered" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Describe your issue, question, or feedback in detail. Include any relevant order IDs, booking references, or account email." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Message →</button>
+
+          <div class="success-msg" id="successMsg">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <p>Message sent! We'll be in touch within 1–2 business days.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer class="page-footer">
+      <p class="footer-copy">© 2026 Winnerson Group. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html">Home</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('successMsg').classList.add('show');
+        form.reset();
+        btn.textContent = 'Send Message →';
+        btn.disabled = false;
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>

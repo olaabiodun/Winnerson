@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Winnerson Network</title>
+  <meta name="description" content="Read the terms and conditions governing your use of the Winnerson Network campus superapp at DUFUHS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3E2F28; --primary-lt: #F9F7F5; --secondary: #826A56;
+      --accent: #2A221C; --bg: #F5F5F7; --white: #FFFFFF;
+      --text: #1A1A1A; --text-sub: #525252; --text-muted: #8B8B8B;
+      --border: #E4E4E4; --border-lt: #EEEEEE;
+      --radius: 14px; --radius-lg: 20px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--white); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+    .nav { position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 58px; display: flex; align-items: center; }
+    .nav-inner { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { text-decoration: none; }
+    .logo-text { font-size: 0.9rem; font-weight: 900; letter-spacing: 0.04em; color: var(--accent); }
+    .logo-text span { color: var(--secondary); font-weight: 400; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border); transition: color 0.18s, border-color 0.18s; }
+    .back-link:hover { color: var(--primary); border-color: var(--secondary); }
+    .back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .page-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 12px; }
+    .page-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; }
+    .page-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; }
+    .divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+    .toc { background: var(--bg); border: 1px solid var(--border-lt); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 40px; }
+    .toc-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .toc-list a { font-size: 0.82rem; font-weight: 500; color: var(--text-sub); text-decoration: none; transition: color 0.15s; }
+    .toc-list a:hover { color: var(--primary); }
+    .toc-list a::before { content: '—  '; color: var(--border); }
+
+    .section { margin-bottom: 40px; }
+    .section-heading { font-size: 1.05rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; padding-top: 8px; }
+    .section p { font-size: 0.88rem; color: var(--text-sub); line-height: 1.8; margin-bottom: 12px; }
+    .section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding-left: 4px; }
+    .section ul li { font-size: 0.88rem; color: var(--text-sub); line-height: 1.7; padding-left: 18px; position: relative; }
+    .section ul li::before { content: '·'; position: absolute; left: 4px; color: var(--secondary); font-weight: 800; }
+
+    .highlight-box { background: var(--primary-lt); border: 1px solid rgba(130,106,86,0.2); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+    .highlight-box p { color: var(--text-sub); font-size: 0.85rem; line-height: 1.75; margin: 0; }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .role-card { background: var(--bg); border: 1px solid var(--border-lt); border-radius: var(--radius); padding: 16px; }
+    .role-card-title { font-size: 0.78rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .role-card p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+    .page-footer { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-links-row { display: flex; gap: 16px; }
+    .footer-links-row a { font-size: 0.76rem; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+
+    @media (max-width: 600px) { .role-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-text">WINNERSON <span>NETWORK</span></div></a>
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <span class="page-label">Legal</span>
+    <h1 class="page-title">Terms of Service</h1>
+    <p class="page-meta">Last updated: June 6, 2026 &nbsp;·&nbsp; Effective immediately</p>
+
+    <div class="divider"></div>
+
+    <nav class="toc" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <ol class="toc-list">
+        <li><a href="#t1">Acceptance of Terms</a></li>
+        <li><a href="#t2">Eligibility &amp; Account Registration</a></li>
+        <li><a href="#t3">User Roles &amp; Responsibilities</a></li>
+        <li><a href="#t4">Food Ordering Service</a></li>
+        <li><a href="#t5">Bus Booking Service</a></li>
+        <li><a href="#t6">Vendor &amp; Driver Obligations</a></li>
+        <li><a href="#t7">Payments &amp; Withdrawals</a></li>
+        <li><a href="#t8">Prohibited Conduct</a></li>
+        <li><a href="#t9">Termination</a></li>
+        <li><a href="#t10">Limitation of Liability</a></li>
+        <li><a href="#t11">Governing Law</a></li>
+        <li><a href="#t12">Contact</a></li>
+      </ol>
+    </nav>
+
+    <div class="highlight-box">
+      <p>By downloading, installing, or using the Winnerson Network application, you agree to be bound by these Terms of Service. Please read them carefully before proceeding. If you do not agree with any part of these terms, you may not use the platform.</p>
+    </div>
+
+    <div class="section" id="t1">
+      <div class="section-heading">1. Acceptance of Terms</div>
+      <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("User") and Winnerson Group ("Company", "we", "us") regarding your use of the Winnerson Network campus superapp ("Platform"). By accessing or using the Platform, you confirm that you have read, understood, and agree to these Terms, as well as our Privacy Policy.</p>
+    </div>
+
+    <div class="section" id="t2">
+      <div class="section-heading">2. Eligibility &amp; Account Registration</div>
+      <p>To use Winnerson Network, you must:</p>
+      <ul>
+        <li>Be affiliated with the David Umahi Federal University of Health Sciences (DUFUHS) as a student, faculty member, staff, registered vendor, or authorized transport operator.</li>
+        <li>Be at least 18 years of age.</li>
+        <li>Provide accurate, current, and complete information during registration.</li>
+        <li>Maintain the security of your account credentials and not share your login details with others.</li>
+        <li>Promptly notify us of any unauthorized use of your account.</li>
+      </ul>
+      <p>You are responsible for all activities that occur under your account, whether or not you authorized them.</p>
+    </div>
+
+    <div class="section" id="t3">
+      <div class="section-heading">3. User Roles &amp; Responsibilities</div>
+      <p>Winnerson Network operates across four distinct user roles, each with specific permissions and obligations:</p>
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-card-title">🍔 Customer (Food Orderer)</div>
+          <p>Browse menus, place food orders, track delivery status, manage cart, and rate dishes from campus restaurants.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-title">🏪 Restaurant Owner</div>
+          <p>List your restaurant, manage menus and pricing, fulfil incoming orders, and request earnings withdrawals to your bank account.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-title">🎫 Passenger</div>
+          <p>Browse scheduled bus routes, book seats, obtain booking references, and manage your ticket wallet.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-title">🚐 Bus Driver</div>
+          <p>Post scheduled routes with pricing and amenities, manage passenger manifests, and update trip statuses in real time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="t4">
+      <div class="section-heading">4. Food Ordering Service</div>
+      <p>When you place a food order through Winnerson Network:</p>
+      <ul>
+        <li>Orders are binding once confirmed. You may not cancel an order after the restaurant has begun preparation.</li>
+        <li>You agree to provide accurate delivery address and contact information to facilitate successful order fulfillment.</li>
+        <li>Winnerson Network acts as a platform intermediary between customers and restaurant vendors — we do not prepare, cook, or deliver food directly.</li>
+        <li>Food quality, preparation hygiene, and delivery timing are the responsibility of the respective restaurant owner.</li>
+        <li>Menu prices are set by restaurant owners and may change. Prices displayed at the time of order are final.</li>
+        <li>Custom notes left at checkout (e.g., "no pepper") are advisory and vendors will make reasonable efforts to accommodate them.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="t5">
+      <div class="section-heading">5. Bus Booking Service</div>
+      <p>When you book a bus seat through Winnerson Network:</p>
+      <ul>
+        <li>Bookings are subject to seat availability at the time of transaction. A unique booking reference (e.g., WP-4839) is issued upon successful booking.</li>
+        <li>A platform convenience fee (currently 10% of the ticket price) is added to each booking, displayed transparently before confirmation.</li>
+        <li>You must present your booking reference to the assigned driver for boarding verification.</li>
+        <li>Drivers are responsible for operating trips safely and on schedule. Winnerson Network does not control driver behavior or vehicle conditions.</li>
+        <li>Refund requests for cancelled trips must be submitted to our support team within 24 hours of the scheduled departure.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="t6">
+      <div class="section-heading">6. Vendor &amp; Driver Obligations</div>
+      <p>By registering as a restaurant owner or bus driver, you agree to:</p>
+      <ul>
+        <li>Provide accurate, truthful information about your business, menu, vehicle, routes, and pricing.</li>
+        <li>Maintain appropriate licenses, permits, and hygiene standards required by Nigerian law.</li>
+        <li>Fulfill orders and trips in a timely, professional manner.</li>
+        <li>Not engage in price gouging, fraudulent listings, or misrepresentation of services.</li>
+        <li>Keep your menu availability status current to prevent accepting orders you cannot fulfill.</li>
+        <li>Update trip statuses accurately to keep passengers informed.</li>
+      </ul>
+      <p>Failure to comply may result in account suspension or permanent removal from the platform.</p>
+    </div>
+
+    <div class="section" id="t7">
+      <div class="section-heading">7. Payments &amp; Withdrawals</div>
+      <p>All payment processing and withdrawals on Winnerson Network are subject to the following conditions:</p>
+      <ul>
+        <li>Restaurant owners may request withdrawals of their available balance to a registered bank account at any time.</li>
+        <li>"Available balance" is calculated as total revenue from completed orders minus previously withdrawn amounts.</li>
+        <li>Withdrawal requests are reviewed by platform administrators and processed within 3–5 business days.</li>
+        <li>Bank account details must be accurate and belong to the registered owner. Winnerson Group is not liable for payments sent to incorrectly provided bank information.</li>
+        <li>Administrators reserve the right to cancel withdrawal requests in cases of suspected fraud or policy violations. Cancelled withdrawals are automatically credited back to the restaurant's available balance.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="t8">
+      <div class="section-heading">8. Prohibited Conduct</div>
+      <p>You agree not to use Winnerson Network to:</p>
+      <ul>
+        <li>Create fake accounts, impersonate others, or misrepresent your affiliation with DUFUHS.</li>
+        <li>Submit fraudulent orders, fake bookings, or manipulate ratings and reviews.</li>
+        <li>Attempt to gain unauthorized access to other users' accounts or platform systems.</li>
+        <li>Reverse-engineer, scrape, or exploit the platform's APIs or data.</li>
+        <li>Post offensive, illegal, or misleading content in menus, route descriptions, or any user-generated fields.</li>
+        <li>Use the platform for any commercial activity not authorized under your registered role.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="t9">
+      <div class="section-heading">9. Termination</div>
+      <p>Winnerson Group reserves the right to suspend or permanently terminate any account at its discretion, with or without notice, if we determine that a user has violated these Terms, engaged in fraudulent activity, or poses a risk to the platform or other users.</p>
+      <p>You may delete your account at any time by contacting our support team. Upon deletion, your personal data will be removed in accordance with our Privacy Policy retention schedule.</p>
+    </div>
+
+    <div class="section" id="t10">
+      <div class="section-heading">10. Limitation of Liability</div>
+      <p>Winnerson Network is provided "as is" without warranties of any kind. To the maximum extent permitted by law, Winnerson Group shall not be liable for:</p>
+      <ul>
+        <li>Food quality, preparation standards, or allergic reactions caused by restaurant vendors.</li>
+        <li>Accidents, delays, or incidents occurring during bus trips arranged through the platform.</li>
+        <li>Loss of data, service interruptions, or technical malfunctions beyond our reasonable control.</li>
+        <li>Any indirect, incidental, or consequential damages arising from platform use.</li>
+      </ul>
+      <div class="highlight-box">
+        <p>Winnerson Network acts solely as a technology intermediary connecting campus service providers with consumers. Service quality, safety, and reliability of individual vendors and drivers are their sole responsibility.</p>
+      </div>
+    </div>
+
+    <div class="section" id="t11">
+      <div class="section-heading">11. Governing Law</div>
+      <p>These Terms are governed by and construed in accordance with the laws of the Federal Republic of Nigeria. Any disputes arising from your use of Winnerson Network shall first be attempted to be resolved through good-faith negotiation, failing which they shall be submitted to the appropriate courts of competent jurisdiction in Nigeria.</p>
+    </div>
+
+    <div class="section" id="t12">
+      <div class="section-heading">12. Contact</div>
+      <p>For questions about these Terms of Service, please contact:</p>
+      <ul>
+        <li><strong>Email:</strong> legal@winnersongroup.com</li>
+        <li><strong>Platform:</strong> Winnerson Network, operated by Winnerson Group</li>
+        <li><strong>Institution:</strong> David Umahi Federal University of Health Sciences (DUFUHS)</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer class="page-footer">
+      <p class="footer-copy">© 2026 Winnerson Group. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html">Home</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>

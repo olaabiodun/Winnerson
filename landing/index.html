@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winnerson Network — Campus Life, Made Easy | DUFUHS</title>
+  <meta name="description" content="Winnerson Network is the official campus superapp for DUFUHS — order meals from top campus kitchens and book your shuttle ride in real-time. One app, endless campus possibilities." />
+  <meta name="keywords" content="Winnerson Network, DUFUHS, campus app, food ordering, bus booking, campus shuttle, Nigeria university app" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Winnerson Network — Campus Life, Made Easy" />
+  <meta property="og:description" content="Order campus meals & book shuttle rides in one superapp. Built exclusively for DUFUHS." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary:     #3E2F28;
+      --primary-lt:  #F9F7F5;
+      --secondary:   #826A56;
+      --accent:      #2A221C;
+      --bg:          #F5F5F7;
+      --white:       #FFFFFF;
+      --text:        #1A1A1A;
+      --text-sub:    #525252;
+      --text-muted:  #8B8B8B;
+      --border:      #E4E4E4;
+      --border-lt:   #EEEEEE;
+      --green:       #4CAF50;
+      --green-lt:    #DCFCE7;
+      --amber:       #FF9800;
+      --red:         #F44336;
+      --radius:      14px;
+      --radius-lg:   20px;
+      --radius-xl:   28px;
+      --shadow:      0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+      --shadow-md:   0 2px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    @keyframes lineGrow {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+
+    /* ─── NAVBAR ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 58px;
+      display: flex; align-items: center;
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(0,0,0,0.06); }
+    .nav-inner {
+      width: 100%; max-width: 1160px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 30px; height: 30px;
+      background: var(--primary);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+    .logo-text {
+      font-size: 0.92rem; font-weight: 900; letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .logo-text span { color: var(--secondary); font-weight: 400; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2px; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-sub);
+      font-size: 0.82rem; font-weight: 500;
+      padding: 6px 12px; border-radius: 9px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      font-size: 0.8rem; font-weight: 600; color: var(--text);
+      background: none; border: none; padding: 7px 14px;
+      border-radius: 9px; cursor: pointer; font-family: inherit;
+      transition: background 0.18s;
+    }
+    .btn-ghost:hover { background: var(--bg); }
+    .btn-primary {
+      font-size: 0.8rem; font-weight: 700; color: var(--white);
+      background: var(--primary); border: none;
+      padding: 8px 18px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; letter-spacing: 0.01em;
+      transition: opacity 0.18s, transform 0.14s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer; padding: 5px; border-radius: 8px;
+    }
+    .hamburger:hover { background: var(--bg); }
+    .hamburger span {
+      display: block; width: 19px; height: 1.5px; background: var(--text); border-radius: 2px;
+      transition: all 0.28s;
+    }
+    .hamburger span + span { margin-top: 5px; }
+
+    .mobile-nav {
+      display: none; position: fixed; top: 58px; left: 0; right: 0; bottom: 0;
+      background: var(--white); z-index: 899; overflow-y: auto;
+      padding: 20px 24px; flex-direction: column; gap: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: flex; animation: fadeIn 0.2s ease; }
+    .mobile-nav a {
+      text-decoration: none; color: var(--text);
+      font-size: 1rem; font-weight: 600;
+      padding: 13px 16px; border-radius: 11px;
+      transition: background 0.18s;
+    }
+    .mobile-nav a:hover { background: var(--bg); }
+    .mobile-nav-sep { height: 1px; background: var(--border); margin: 10px 0; }
+    .mobile-nav .btn-primary { width: 100%; text-align: center; padding: 13px; font-size: 0.9rem; border-radius: 12px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding-top: 106px; padding-bottom: 56px;
+      max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    }
+
+    /* Hero right visual */
+    .hero-right {
+      display: flex; flex-direction: column; gap: 10px;
+      animation: fadeIn 0.7s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    /* Stat chips row */
+    .hero-chips {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .hero-chip {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 99px; padding: 6px 14px 6px 8px;
+      font-size: 0.72rem; font-weight: 700; color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .chip-dot.green  { background: #4CAF50; box-shadow: 0 0 0 3px rgba(76,175,80,0.15); animation: statusPulse 2.2s infinite; }
+    .chip-dot.amber  { background: #FF9800; box-shadow: 0 0 0 3px rgba(255,152,0,0.15); animation: statusPulse 1.8s infinite; }
+    .chip-num { color: var(--primary); font-weight: 900; }
+
+    /* Order preview card */
+    .hr-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.05);
+    }
+    .hr-card-label {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--secondary); margin-bottom: 14px; display: block;
+    }
+
+    /* Order rows */
+    .order-rows { display: flex; flex-direction: column; gap: 8px; }
+    .order-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--border-lt);
+    }
+    .order-row-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .order-row-info { flex: 1; }
+    .order-row-name { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    .order-row-meta { font-size: 0.63rem; color: var(--text-muted); margin-top: 1px; }
+    .order-row-badge {
+      font-size: 0.6rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 99px; flex-shrink: 0;
+    }
+    .badge-preparing { background: #FFF3E0; color: #E65100; animation: statusPulse 1.5s infinite; }
+    .badge-ready     { background: var(--green-lt); color: #2E7D32; }
+    .badge-pending   { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* Route card */
+    .route-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--accent);
+    }
+    .route-icon-box {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .route-icon-box svg { width: 16px; height: 16px; fill: none; stroke: var(--secondary); stroke-width: 1.8; stroke-linecap: round; }
+    .route-info { flex: 1; }
+    .route-cities { font-size: 0.82rem; font-weight: 800; color: var(--white); }
+    .route-cities span { color: rgba(255,255,255,0.4); font-weight: 400; margin: 0 4px; }
+    .route-sub { font-size: 0.63rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .route-price { font-size: 0.88rem; font-weight: 900; color: var(--white); flex-shrink: 0; }
+    .route-seats { font-size: 0.6rem; color: #4CAF50; font-weight: 700; margin-top: 2px; text-align: right; }
+
+    /* Ticket pill */
+    .ticket-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 11px;
+      background: var(--primary-lt); border: 1px solid rgba(130,106,86,0.2);
+      margin-top: 2px;
+    }
+    .tp-left { display: flex; align-items: center; gap: 8px; }
+    .tp-ref { font-size: 0.72rem; font-weight: 800; color: var(--primary); letter-spacing: 0.07em; }
+    .tp-label { font-size: 0.65rem; color: var(--text-muted); }
+    .tp-status { font-size: 0.6rem; font-weight: 700; padding: 3px 10px; background: var(--green-lt); color: #2E7D32; border-radius: 99px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
+      color: var(--secondary); background: var(--primary-lt);
+      padding: 5px 12px; border-radius: 99px;
+      border: 1px solid rgba(130,106,86,0.2);
+      margin-bottom: 18px;
+      animation: slideUp 0.55s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .hero-badge .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(76,175,80,0.2); animation: statusPulse 2s infinite; }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1.07;
+      color: var(--accent);
+      animation: slideUp 0.55s 0.08s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .hero-title .hl {
+      color: var(--secondary); position: relative; display: inline-block;
+    }
+    .hero-title .hl::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      height: 2px; background: var(--secondary); border-radius: 2px;
+      animation: lineGrow 0.8s 0.9s ease forwards; width: 0;
+    }
+
+    .hero-sub {
+      font-size: 0.92rem; color: var(--text-sub); line-height: 1.75;
+      margin-top: 16px; max-width: 400px;
+      animation: slideUp 0.55s 0.16s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 10px; margin-top: 26px; flex-wrap: wrap;
+      animation: slideUp 0.55s 0.24s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .btn-hero-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: var(--white);
+      font-size: 0.84rem; font-weight: 700; font-family: inherit;
+      padding: 11px 22px; border-radius: var(--radius); border: none; cursor: pointer;
+      transition: opacity 0.18s, transform 0.14s;
+    }
+    .btn-hero-primary:hover { opacity: 0.86; transform: translateY(-1px); }
+    .btn-hero-primary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-hero-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--white); color: var(--text);
+      font-size: 0.84rem; font-weight: 600; font-family: inherit;
+      padding: 10px 20px; border-radius: var(--radius);
+      border: 1.5px solid var(--border); cursor: pointer;
+      transition: border-color 0.18s, transform 0.14s;
+    }
+    .btn-hero-ghost:hover { border-color: var(--secondary); transform: translateY(-1px); }
+    .btn-hero-ghost svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hero-trust {
+      display: flex; align-items: center; gap: 14px; margin-top: 22px;
+      animation: slideUp 0.55s 0.32s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .trust-avs { display: flex; }
+    .trust-av {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--white); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 800; color: var(--text-sub); overflow: hidden;
+      margin-left: -7px;
+    }
+    .trust-av:first-child { margin-left: 0; }
+    .trust-sep { width: 1px; height: 18px; background: var(--border); }
+    .trust-text { font-size: 0.73rem; color: var(--text-muted); }
+    .trust-text strong { color: var(--text); font-weight: 700; }
+
+    /* Hero Visual — dual service card */
+    .hero-visual {
+      animation: fadeIn 0.7s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+      position: relative;
+    }
+    .hero-card-wrap {
+      background: var(--bg); border-radius: var(--radius-xl);
+      border: 1px solid var(--border-lt); padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-card-header {
+      display: flex; align-items: center; justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .hero-card-title { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); }
+    .hero-card-tabs { display: flex; gap: 4px; }
+    .hc-tab {
+      font-size: 0.67rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 99px; border: 1px solid var(--border);
+      background: var(--white); color: var(--text-muted); cursor: pointer;
+      transition: all 0.15s; font-family: inherit;
+    }
+    .hc-tab.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+    /* Food card */
+    .food-card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-lt);
+      padding: 13px; display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.15s;
+    }
+    .food-card:hover { border-color: var(--secondary); }
+    .food-emoji { width: 44px; height: 44px; border-radius: 11px; background: var(--primary-lt); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .food-info { flex: 1; }
+    .food-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .food-rest { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+    .food-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .food-tag { font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+    .food-tag.bestseller { background: var(--primary-lt); color: var(--primary); }
+    .food-tag.popular { background: #FFF3E0; color: #E65100; }
+    .food-tag.trending { background: var(--green-lt); color: #2E7D32; }
+    .food-price { font-size: 0.9rem; font-weight: 800; color: var(--primary); flex-shrink: 0; }
+    .food-add {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--primary); color: var(--white);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 300; transition: opacity 0.15s; flex-shrink: 0;
+    }
+    .food-add:hover { opacity: 0.8; }
+
+    /* Bus card */
+    .bus-card {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--border-lt);
+      padding: 13px; display: flex; align-items: flex-start; gap: 12px;
+    }
+    .bus-icon-box { width: 38px; height: 38px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .bus-icon-box svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+    .bus-route-text { flex: 1; }
+    .bus-route { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+    .bus-route span { color: var(--text-muted); font-weight: 400; margin: 0 4px; }
+    .bus-meta { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+    .bus-amenities { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+    .amenity { font-size: 0.58rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border); color: var(--text-sub); }
+    .bus-price-col { text-align: right; flex-shrink: 0; }
+    .bus-price { font-size: 0.9rem; font-weight: 800; color: var(--primary); }
+    .bus-seats { font-size: 0.62rem; color: var(--green); font-weight: 600; margin-top: 3px; }
+    .book-btn {
+      display: block; margin-top: 8px; font-size: 0.67rem; font-weight: 700; font-family: inherit;
+      padding: 5px 12px; border-radius: 8px; background: var(--primary); color: var(--white);
+      border: none; cursor: pointer; transition: opacity 0.15s;
+    }
+    .book-btn:hover { opacity: 0.82; }
+
+    /* Floating mini order status card */
+    .order-status-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border-lt); padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .status-steps { display: flex; align-items: center; gap: 4px; flex: 1; }
+    .step-pill {
+      font-size: 0.58rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 99px; border: 1px solid var(--border);
+      color: var(--text-muted); background: var(--white);
+    }
+    .step-pill.done { background: var(--green-lt); border-color: transparent; color: #2E7D32; }
+    .step-pill.active { background: var(--amber); border-color: transparent; color: #fff; animation: statusPulse 1.5s infinite; }
+    .step-arrow { color: var(--border); font-size: 0.55rem; }
+    .status-label { font-size: 0.67rem; color: var(--text-muted); white-space: nowrap; }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 9px 0; background: var(--bg);
+    }
+    .ticker-track {
+      display: flex; gap: 0; width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap; padding: 0 26px;
+      font-size: 0.72rem; font-weight: 600; color: var(--text-sub);
+    }
+    .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--secondary); flex-shrink: 0; }
+
+    /* ─── STATS ─── */
+    .stats-section {
+      max-width: 1160px; margin: 0 auto; padding: 72px 24px;
+    }
+    .section-label {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--secondary); margin-bottom: 36px; display: block;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--border);
+    }
+    .stat-item {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-num {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 900; letter-spacing: -0.05em;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-num .accent { color: var(--secondary); }
+    .stat-desc { font-size: 0.77rem; color: var(--text-muted); margin-top: 7px; line-height: 1.55; }
+
+    /* ─── SERVICES (DARK) ─── */
+    .services-section { background: var(--accent); padding: 72px 0; }
+    .services-inner { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 900; letter-spacing: -0.04em;
+      line-height: 1.1; margin-bottom: 36px;
+    }
+    .section-title.light { color: var(--white); }
+    .section-title.dark  { color: var(--accent); }
+    .section-title em { font-style: normal; color: var(--secondary); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .svc-card {
+      background: rgba(255,255,255,0.02);
+      padding: 26px 22px; transition: background 0.18s; cursor: default;
+    }
+    .svc-card:hover { background: rgba(255,255,255,0.05); }
+    .svc-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid rgba(130,106,86,0.3);
+      background: rgba(130,106,86,0.08);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .svc-icon svg { width: 20px; height: 20px; stroke: var(--secondary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .svc-name { font-size: 0.95rem; font-weight: 800; color: var(--white); margin-bottom: 7px; }
+    .svc-desc { font-size: 0.76rem; color: rgba(255,255,255,0.4); line-height: 1.65; }
+    .svc-badge {
+      display: inline-block; margin-top: 13px;
+      font-size: 0.6rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--secondary); padding: 3px 9px; border-radius: 99px;
+      border: 1px solid rgba(130,106,86,0.25);
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .hiw-section { max-width: 1160px; margin: 0 auto; padding: 72px 24px; }
+    .hiw-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; flex-wrap: wrap; gap: 14px; }
+    .hiw-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .step-card { background: var(--white); padding: 28px 24px; }
+    .step-num {
+      font-size: 0.62rem; font-weight: 800; color: var(--secondary);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-num::after { content: ''; flex: 1; height: 1px; background: rgba(130,106,86,0.18); }
+    .step-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .step-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .step-title { font-size: 0.95rem; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+    .step-desc { font-size: 0.77rem; color: var(--text-sub); line-height: 1.65; }
+
+    /* ─── ROLES (BENTO) ─── */
+    .roles-section { background: var(--bg); padding: 72px 0; }
+    .roles-inner { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px; margin-top: 40px;
+    }
+    .bento-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; overflow: hidden;
+      transition: border-color 0.18s;
+    }
+    .bento-card:hover { border-color: var(--secondary); }
+    .bento-card.span-2 { grid-column: span 2; }
+    .bento-card.dark { background: var(--accent); border-color: transparent; }
+    .bento-pre { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 12px; display: block; }
+    .bento-pre.light { color: rgba(130,106,86,0.7); }
+    .bento-title { font-size: 1.05rem; font-weight: 800; color: var(--accent); margin-bottom: 7px; line-height: 1.25; }
+    .bento-title.light { color: var(--white); }
+    .bento-desc { font-size: 0.76rem; color: var(--text-sub); line-height: 1.65; }
+    .bento-desc.light { color: rgba(255,255,255,0.45); }
+
+    /* Mini order board */
+    .order-board { margin-top: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .ob-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 11px; background: var(--bg);
+      border: 1px solid var(--border-lt);
+    }
+    .ob-badge { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ob-badge.pending  { background: var(--text-muted); }
+    .ob-badge.preparing { background: var(--amber); animation: statusPulse 1.5s infinite; }
+    .ob-badge.ready    { background: var(--green); }
+    .ob-name { font-size: 0.76rem; font-weight: 600; color: var(--text); flex: 1; }
+    .ob-status { font-size: 0.62rem; color: var(--text-muted); font-weight: 600; }
+    .ob-total { font-size: 0.76rem; font-weight: 800; color: var(--primary); }
+
+    /* Passenger ticket mock */
+    .ticket-mock {
+      margin-top: 18px; background: var(--bg); border-radius: 13px;
+      border: 1px solid var(--border); padding: 14px 16px;
+    }
+    .ticket-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .ticket-ref { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; color: var(--secondary); }
+    .ticket-status { font-size: 0.6rem; font-weight: 700; padding: 3px 9px; background: var(--green-lt); color: #2E7D32; border-radius: 99px; }
+    .ticket-route { display: flex; align-items: center; gap: 8px; }
+    .ticket-city { font-size: 1rem; font-weight: 900; color: var(--accent); }
+    .ticket-arrow { font-size: 0.7rem; color: var(--text-muted); }
+    .ticket-meta { font-size: 0.68rem; color: var(--text-muted); margin-top: 6px; }
+    .ticket-seat { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 0.68rem; font-weight: 700; color: var(--primary); background: var(--primary-lt); padding: 4px 10px; border-radius: 99px; }
+
+    /* Revenue bar */
+    .revenue-bars { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; }
+    .rev-row { display: flex; align-items: center; gap: 10px; }
+    .rev-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); width: 72px; flex-shrink: 0; }
+    .rev-track { flex: 1; height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .rev-fill { height: 100%; background: var(--secondary); border-radius: 99px; transition: width 1.5s ease; }
+    .rev-val { font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,0.7); width: 48px; text-align: right; }
+
+    /* ─── PARTNER CTA ─── */
+    .partner-section { max-width: 1160px; margin: 0 auto; padding: 72px 24px; }
+    .partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+    .partner-card {
+      border-radius: var(--radius-lg); padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .partner-card.rest { background: var(--accent); }
+    .partner-card.driver { background: var(--primary-lt); border: 1px solid var(--border); }
+    .partner-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; }
+    .partner-icon.dark-bg { background: rgba(255,255,255,0.08); }
+    .partner-icon.light-bg { background: var(--white); border: 1px solid var(--border); }
+    .partner-icon svg { width: 22px; height: 22px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .partner-icon.dark-bg svg { stroke: var(--secondary); }
+    .partner-icon.light-bg svg { stroke: var(--primary); }
+    .partner-title { font-size: 1.2rem; font-weight: 800; }
+    .partner-title.light { color: var(--white); }
+    .partner-title.dark  { color: var(--accent); }
+    .partner-desc { font-size: 0.82rem; line-height: 1.7; }
+    .partner-desc.light { color: rgba(255,255,255,0.5); }
+    .partner-desc.dark  { color: var(--text-sub); }
+    .partner-features { display: flex; flex-direction: column; gap: 6px; }
+    .partner-feat {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 500;
+    }
+    .partner-feat.light { color: rgba(255,255,255,0.65); }
+    .partner-feat.dark  { color: var(--text-sub); }
+    .feat-check { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .feat-check.light { background: rgba(130,106,86,0.2); color: var(--secondary); }
+    .feat-check.dark  { background: var(--primary-lt); color: var(--primary); }
+    .feat-check svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-partner {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; font-family: inherit; cursor: pointer;
+      padding: 10px 20px; border-radius: var(--radius); border: none;
+      transition: opacity 0.18s, transform 0.14s; align-self: flex-start;
+    }
+    .btn-partner:hover { opacity: 0.83; transform: translateY(-1px); }
+    .btn-partner.light { background: var(--white); color: var(--accent); }
+    .btn-partner.dark  { background: var(--primary); color: var(--white); }
+    .btn-partner svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: var(--accent); padding: 56px 0 0; }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand-desc { font-size: 0.78rem; color: rgba(255,255,255,0.38); line-height: 1.75; margin-top: 13px; max-width: 230px; }
+    .footer-socials { display: flex; gap: 7px; margin-top: 16px; }
+    .social-btn {
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); cursor: pointer;
+      transition: border-color 0.18s, color 0.18s; text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--secondary); color: var(--secondary); }
+    .social-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-col-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.18s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin-top: 44px; padding: 18px 24px;
+      max-width: 1160px; margin-left: auto; margin-right: auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.28); }
+    .footer-bottom-links { display: flex; gap: 16px; }
+    .footer-bottom-links a { font-size: 0.72rem; color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.18s; }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.65); }
+
+    .footer-cta-strip {
+      background: var(--primary); padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      max-width: 1160px; margin: 0 auto;
+    }
+    .fcta-text { font-size: 0.95rem; font-weight: 800; color: var(--white); }
+    .fcta-text span { opacity: 0.6; font-weight: 400; font-size: 0.8rem; display: block; margin-top: 2px; }
+    .btn-white { background: var(--white); color: var(--primary); border: none; border-radius: 10px; padding: 9px 20px; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: opacity 0.18s; }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .hero-right { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .bento-grid { grid-template-columns: 1fr 1fr; }
+      .bento-card.span-2 { grid-column: span 1; }
+      .partner-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .hiw-steps { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .hamburger { display: block; }
+      .hero-title { font-size: 2.1rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-card.span-2 { grid-column: span 1; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-cta-strip { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; border-left: none; }
+      .stat-item { border-left: 1px solid var(--border); }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Winnerson Network Home">
+        <div class="logo-text">WINNERSON <span>NETWORK</span></div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#partner">Partners</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="alert('Sign in coming soon!')">Sign In</button>
+        <button class="btn-primary" onclick="alert('Get started — download the app!')">Get Started</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation">
+    <a href="#features"  onclick="closeMobileNav()">Features</a>
+    <a href="#how"       onclick="closeMobileNav()">How it works</a>
+    <a href="#partner"   onclick="closeMobileNav()">Partners</a>
+    <a href="#about"     onclick="closeMobileNav()">About</a>
+    <div class="mobile-nav-sep"></div>
+    <button class="btn-primary" onclick="closeMobileNav(); alert('Get started — download the app!')">Get Started →</button>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Exclusively for DUFUHS Community
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          Campus life,<br>
+          <span class="hl">made easy.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Order meals from top campus kitchens or book your shuttle ride in real-time. One superapp for every student, staff, vendor, and driver at DUFUHS.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="alert('Download the Winnerson Network app!')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 12l4 4 4-4"/><path d="M4 20h16"/></svg>
+            Download App
+          </button>
+          <button class="btn-hero-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 9l3 3-3 3"/></svg>
+            Explore Features
+          </button>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-avs" aria-label="Community members">
+            <div class="trust-av">TA</div>
+            <div class="trust-av">SJ</div>
+            <div class="trust-av">IM</div>
+            <div class="trust-av">NO</div>
+          </div>
+          <div class="trust-sep" aria-hidden="true"></div>
+          <p class="trust-text"><strong>1,500+</strong> campus members onboarded</p>
+        </div>
+      </div>
+
+      <!-- Hero Right Visual -->
+      <div class="hero-right" aria-hidden="true">
+
+        <!-- Live stat chips -->
+        <div class="hero-chips">
+          <div class="hero-chip">
+            <span class="chip-dot green"></span>
+            <span><span class="chip-num">4</span> Kitchens Open</span>
+          </div>
+          <div class="hero-chip">
+            <span class="chip-dot amber"></span>
+            <span><span class="chip-num">12</span> Rides Today</span>
+          </div>
+          <div class="hero-chip">
+            <span class="chip-dot green"></span>
+            <span>4.9 ★ Rating</span>
+          </div>
+        </div>
+
+        <!-- Active orders card -->
+        <div class="hr-card">
+          <span class="hr-card-label">Active Campus Orders</span>
+          <div class="order-rows">
+            <div class="order-row">
+              <div class="order-row-icon">🍔</div>
+              <div class="order-row-info">
+                <div class="order-row-name">Truffle Wagyu Burger</div>
+                <div class="order-row-meta">The Grill House · est. 18 min</div>
+              </div>
+              <span class="order-row-badge badge-preparing">Preparing</span>
+            </div>
+            <div class="order-row">
+              <div class="order-row-icon">🍚</div>
+              <div class="order-row-info">
+                <div class="order-row-name">Jollof Rice &amp; Chicken</div>
+                <div class="order-row-meta">Village Kitchen · est. 5 min</div>
+              </div>
+              <span class="order-row-badge badge-ready">Ready</span>
+            </div>
+            <div class="order-row">
+              <div class="order-row-icon">☕</div>
+              <div class="order-row-info">
+                <div class="order-row-name">Iced Caramel Macchiato</div>
+                <div class="order-row-meta">Urban Sips · est. 35 min</div>
+              </div>
+              <span class="order-row-badge badge-pending">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route + ticket card -->
+        <div class="hr-card">
+          <span class="hr-card-label">Next Departure</span>
+          <div class="route-row">
+            <div class="route-icon-box">
+              <svg viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M16 19v2M8 19v2M1 10h22"/><circle cx="5" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg>
+            </div>
+            <div class="route-info">
+              <div class="route-cities">Ibadan <span>→</span> Lagos</div>
+              <div class="route-sub">Departs 07:00 AM · AC Luxury · WiFi</div>
+            </div>
+            <div style="text-align:right">
+              <div class="route-price">₦3,500</div>
+              <div class="route-seats">5 seats left</div>
+            </div>
+          </div>
+          <div class="ticket-pill">
+            <div class="tp-left">
+              <span class="tp-label">Your ticket</span>
+              <span class="tp-ref">WP-4839</span>
+            </div>
+            <span class="tp-status">ACTIVE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── TICKER ─── -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot"></span>The Grill House · Nigerian / Continental</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ibadan → Lagos · AC Luxury · ₦3,500</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Bella Italia · Authentic Pasta &amp; Pizza</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Abuja → Kano · Executive · ₦4,200</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Village Kitchen · Home Away From Home</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Urban Sips · Fresh Brews &amp; Pastries</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Real-time order tracking · Push notifications</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>The Grill House · Nigerian / Continental</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ibadan → Lagos · AC Luxury · ₦3,500</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Bella Italia · Authentic Pasta &amp; Pizza</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Abuja → Kano · Executive · ₦4,200</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Village Kitchen · Home Away From Home</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Urban Sips · Fresh Brews &amp; Pastries</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Real-time order tracking · Push notifications</span>
+      </div>
+    </div>
+
+    <!-- ─── STATS ─── -->
+    <section class="stats-section" id="about" aria-labelledby="stats-heading">
+      <span class="section-label">Platform Impact</span>
+      <h2 class="section-title dark" id="stats-heading" style="max-width:480px;margin-bottom:0">
+        Built for <em>real campus</em> scale.
+      </h2>
+      <div style="height:36px"></div>
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-target="1500" data-suffix="+">0+</div>
+          <div class="stat-desc">Campus members onboarded across all user roles</div>
+        </div>
+        <div class="stat-item reveal reveal-d1">
+          <div class="stat-num" data-target="4" data-suffix="">0</div>
+          <div class="stat-desc">Verified culinary partners serving campus daily</div>
+        </div>
+        <div class="stat-item reveal reveal-d2">
+          <div class="stat-num"><span class="accent">₦</span><span data-target="30000" data-suffix="K+">0K+</span></div>
+          <div class="stat-desc">Worth of food transactions safely processed</div>
+        </div>
+        <div class="stat-item reveal reveal-d3">
+          <div class="stat-num"><span data-target="49" data-prefix="4.">4.9</span><span class="accent" style="font-size:1.2rem">/5</span></div>
+          <div class="stat-desc">Average transit rating across all booked routes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="services-section" id="features" aria-labelledby="services-heading">
+      <div class="services-inner">
+        <span class="section-label" style="color:rgba(130,106,86,0.7)">What we offer</span>
+        <h2 class="section-title light" id="services-heading">
+          Two services.<br><em>One campus superapp.</em>
+        </h2>
+
+        <div class="services-grid">
+          <div class="svc-card reveal">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18" r="1"/></svg>
+            </div>
+            <div class="svc-name">Menu Browser</div>
+            <div class="svc-desc">Browse menus from 4 campus kitchens, filter by category, and explore trending dishes ranked by real order volume.</div>
+            <span class="svc-badge">Customer</span>
+          </div>
+          <div class="svc-card reveal reveal-d1">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="svc-name">Live Order Tracker</div>
+            <div class="svc-desc">Real-time push notifications at every stage: Placed → Preparing → Ready → Delivered. Always know where your meal is.</div>
+            <span class="svc-badge">Customer</span>
+          </div>
+          <div class="svc-card reveal reveal-d2">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M16 19v2M8 19v2M1 10h22"/><circle cx="5" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg>
+            </div>
+            <div class="svc-name">Bus Seat Booking</div>
+            <div class="svc-desc">Search routes by origin, destination, and date. Choose your bus class — Luxury AC, Executive, or Standard — and book instantly.</div>
+            <span class="svc-badge">Passenger</span>
+          </div>
+          <div class="svc-card reveal reveal-d3">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 12L8 8M12 12l4-4"/><path d="M20 16.7c.9-.6 1.5-1.6 1.5-2.7 0-1.8-1.5-3.3-3.3-3.3-.1 0-.3 0-.4.1C17 8.7 14.7 7 12 7c-3.3 0-6 2.7-6 6 0 1.1.3 2.1.9 3"/></svg>
+            </div>
+            <div class="svc-name">Vendor Dashboard</div>
+            <div class="svc-desc">Restaurant owners manage their full menu, live order board, and track revenue — with instant bank withdrawals when needed.</div>
+            <span class="svc-badge">Owner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── HOW IT WORKS ─── -->
+    <section class="hiw-section" id="how" aria-labelledby="hiw-heading">
+      <div class="hiw-header">
+        <div>
+          <span class="section-label">Getting started</span>
+          <h2 class="section-title dark" id="hiw-heading">Up and running<br>in 3 simple steps.</h2>
+        </div>
+        <button class="btn-hero-primary" style="flex-shrink:0" onclick="alert('Download the app!')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 12l4 4 4-4"/><path d="M4 20h16"/></svg>
+          Download Now
+        </button>
+      </div>
+
+      <div class="hiw-steps">
+        <div class="step-card reveal">
+          <div class="step-num">Step 01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="step-title">Create your account</div>
+          <div class="step-desc">Sign up with your name, email, and campus role — Student, Restaurant Owner, or Bus Driver. Each account is customized to your workflow.</div>
+        </div>
+        <div class="step-card reveal reveal-d1">
+          <div class="step-num">Step 02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <div class="step-title">Choose your service</div>
+          <div class="step-desc">Switch between Food Ordering, Bus Booking, Vendor Portal, or Driver Dashboard in one tap using the built-in role switcher.</div>
+        </div>
+        <div class="step-card reveal reveal-d2">
+          <div class="step-num">Step 03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="step-title">Order, ride, or manage</div>
+          <div class="step-desc">Browse menus and checkout in seconds, book your next shuttle seat, or run your campus food business — all from one clean interface.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ROLES / BENTO ─── -->
+    <section class="roles-section" aria-labelledby="roles-heading">
+      <div class="roles-inner">
+        <span class="section-label">For everyone on campus</span>
+        <h2 class="section-title dark" id="roles-heading" style="margin-bottom:0">
+          Four roles. <em>One seamless platform.</em>
+        </h2>
+
+        <div class="bento-grid">
+          <!-- Customer food ordering card -->
+          <div class="bento-card span-2 reveal">
+            <span class="bento-pre">🍔 Food Orderer</span>
+            <h3 class="bento-title">Browse, order, track — all in real time.</h3>
+            <p class="bento-desc">Explore 4 campus restaurants, filter by category (Burgers, Rice, Soups, Snacks, Drinks), and get live kitchen status updates from order to delivery.</p>
+            <div class="order-board">
+              <div class="ob-row">
+                <div class="ob-badge preparing"></div>
+                <div class="ob-name">Truffle Wagyu Burger ×1</div>
+                <div class="ob-status">Preparing</div>
+                <div class="ob-total">₦8,500</div>
+              </div>
+              <div class="ob-row">
+                <div class="ob-badge ready"></div>
+                <div class="ob-name">Jollof Rice &amp; Chicken ×3</div>
+                <div class="ob-status">Ready</div>
+                <div class="ob-total">₦8,400</div>
+              </div>
+              <div class="ob-row">
+                <div class="ob-badge pending"></div>
+                <div class="ob-name">Iced Caramel Macchiato ×2</div>
+                <div class="ob-status">Pending</div>
+                <div class="ob-total">₦4,400</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passenger ticket card -->
+          <div class="bento-card reveal reveal-d1">
+            <span class="bento-pre">🎫 Passenger</span>
+            <h3 class="bento-title">Secure your seat before it's gone.</h3>
+            <p class="bento-desc">Search departure routes, choose your bus class, and book your seat in seconds — with a unique boarding reference.</p>
+            <div class="ticket-mock">
+              <div class="ticket-header">
+                <span class="ticket-ref">WP-4839</span>
+                <span class="ticket-status">ACTIVE</span>
+              </div>
+              <div class="ticket-route">
+                <span class="ticket-city">IBD</span>
+                <span class="ticket-arrow">———›</span>
+                <span class="ticket-city">LGS</span>
+              </div>
+              <div class="ticket-meta">07:00 AM · May 10, 2026 · Emeka Okafor</div>
+              <div class="ticket-seat">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                Seat 07 · AC Luxury
+              </div>
+            </div>
+          </div>
+
+          <!-- Vendor revenue card (dark) -->
+          <div class="bento-card dark reveal">
+            <span class="bento-pre light">🏪 Restaurant Owner</span>
+            <h3 class="bento-title light">Manage your menu &amp; earnings.</h3>
+            <p class="bento-desc light">Full vendor control — from posting dishes and tracking orders to requesting instant bank payouts when you're ready.</p>
+            <div class="revenue-bars">
+              <div class="rev-row">
+                <div class="rev-label">Grill House</div>
+                <div class="rev-track"><div class="rev-fill" style="width:85%"></div></div>
+                <div class="rev-val">₦85k</div>
+              </div>
+              <div class="rev-row">
+                <div class="rev-label">Bella Italia</div>
+                <div class="rev-track"><div class="rev-fill" style="width:62%"></div></div>
+                <div class="rev-val">₦62k</div>
+              </div>
+              <div class="rev-row">
+                <div class="rev-label">Village Kitchen</div>
+                <div class="rev-track"><div class="rev-fill" style="width:74%"></div></div>
+                <div class="rev-val">₦74k</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Driver card -->
+          <div class="bento-card reveal reveal-d2">
+            <span class="bento-pre">🚐 Bus Driver</span>
+            <h3 class="bento-title">Post routes, fill seats fast.</h3>
+            <p class="bento-desc">Schedule your next trip, set your fare and amenities, then manage your full passenger boarding roster as bookings roll in.</p>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--border-lt);">
+                <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                <div style="flex:1;font-size:0.75rem;font-weight:600;color:var(--text)">Tunde Afolayan — Seat 02</div>
+                <div style="font-size:0.62rem;color:var(--text-muted)">Boarded</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--border-lt);">
+                <div style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;animation:statusPulse 1.5s infinite"></div>
+                <div style="flex:1;font-size:0.75rem;font-weight:600;color:var(--text)">Sarah Johnson — Seat 07</div>
+                <div style="font-size:0.62rem;color:var(--text-muted)">Pending</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--border-lt);">
+                <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                <div style="flex:1;font-size:0.75rem;font-weight:600;color:var(--text)">Ibrahim Musa — Seat 11</div>
+                <div style="font-size:0.62rem;color:var(--text-muted)">Boarded</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PARTNER CTA ─── -->
+    <section class="partner-section" id="partner" aria-labelledby="partner-heading">
+      <span class="section-label">Join the platform</span>
+      <h2 class="section-title dark" id="partner-heading">
+        Grow with <em>Winnerson Network.</em>
+      </h2>
+
+      <div class="partner-grid">
+        <!-- Restaurant owner card -->
+        <div class="partner-card rest reveal">
+          <div class="partner-icon dark-bg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="partner-title light">Open your campus kitchen</h3>
+          <p class="partner-desc light">Join 4 verified campus vendors already receiving orders daily. List your menu, manage your inventory, and collect earnings with instant bank payouts.</p>
+          <div class="partner-features">
+            <div class="partner-feat light">
+              <div class="feat-check light"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Menu &amp; inventory manager with real-time availability
+            </div>
+            <div class="partner-feat light">
+              <div class="feat-check light"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Live kitchen order board with status updates
+            </div>
+            <div class="partner-feat light">
+              <div class="feat-check light"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Revenue dashboard &amp; instant bank withdrawals
+            </div>
+          </div>
+          <button class="btn-partner light" onclick="alert('Partner registration coming soon!')">
+            Become a Partner
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Driver card -->
+        <div class="partner-card driver reveal reveal-d1">
+          <div class="partner-icon light-bg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M16 19v2M8 19v2M1 10h22"/><circle cx="5" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg>
+          </div>
+          <h3 class="partner-title dark">Drive the campus shuttle</h3>
+          <p class="partner-desc dark">Post your bus routes, set your fares and comfort amenities, and let students book your available seats. Manage your full passenger manifest from your dashboard.</p>
+          <div class="partner-features">
+            <div class="partner-feat dark">
+              <div class="feat-check dark"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Route planner with date, time, and fare control
+            </div>
+            <div class="partner-feat dark">
+              <div class="feat-check dark"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Full passenger boarding roster per trip
+            </div>
+            <div class="partner-feat dark">
+              <div class="feat-check dark"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Vehicle profile with license plate registry
+            </div>
+          </div>
+          <button class="btn-partner dark" onclick="alert('Driver registration coming soon!')">
+            Start Driving
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer" id="footer">
+    <!-- CTA strip -->
+    <div class="footer-cta-strip">
+      <div class="fcta-text">
+        Ready for campus life, made easy?
+        <span>Join 1,500+ DUFUHS students, staff, and vendors already on Winnerson Network.</span>
+      </div>
+      <button class="btn-white" onclick="alert('Download the Winnerson Network app!')">Download App →</button>
+    </div>
+
+    <div style="height:48px"></div>
+
+    <div class="footer-inner">
+      <!-- Brand -->
+      <div>
+        <a href="#" class="nav-logo" style="text-decoration:none;display:inline-flex;align-items:center">
+          <div class="logo-text" style="color:#fff">WINNERSON <span>NETWORK</span></div>
+        </a>
+        <p class="footer-brand-desc">The official campus superapp for the David Umahi Federal University of Health Sciences — ordering meals and booking shuttle rides under one login.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#features">Food Ordering</a>
+          <a href="#features">Bus Booking</a>
+          <a href="#features">Vendor Portal</a>
+          <a href="#features">Driver Dashboard</a>
+        </div>
+      </div>
+
+
+
+      <!-- Contact -->
+      <div>
+        <div class="footer-col-title">Community</div>
+        <div class="footer-links">
+          <a href="#">DUFUHS Campus</a>
+          <a href="#">Student Network</a>
+          <a href="#">Campus Vendors</a>
+          <a href="#">Transport Guild</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Winnerson Group. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Navbar scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    // Hero tab switcher
+    function switchHeroTab(btn, panel) {
+      document.querySelectorAll('.hc-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-food').style.display = panel === 'food' ? '' : 'none';
+      document.getElementById('panel-bus').style.display  = panel === 'bus'  ? '' : 'none';
+    }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Count-up animation for stats
+    function countUp(el, target, suffix, prefix) {
+      let start = 0;
+      const dur = 1600;
+      const step = 16;
+      const steps = dur / step;
+      const inc = target / steps;
+      const timer = setInterval(() => {
+        start += inc;
+        if (start >= target) { start = target; clearInterval(timer); }
+        const disp = target >= 1000 ? Math.round(start).toLocaleString() : Math.round(start);
+        el.textContent = (prefix || '') + disp + (suffix || '');
+      }, step);
+    }
+
+    const statNums = document.querySelectorAll('[data-target]');
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = parseInt(el.dataset.target);
+          const suffix = el.dataset.suffix || '';
+          const prefix = el.dataset.prefix || '';
+          countUp(el, target, suffix, prefix);
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => statObserver.observe(el));
+
+    // Revenue bars animate in
+    const revFills = document.querySelectorAll('.rev-fill');
+    const revObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.style.width; // trigger
+          revObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    revFills.forEach(f => { const w = f.style.width; f.style.width = '0'; setTimeout(() => f.style.width = w, 300); revObserver.observe(f); });
+  </script>
+
+</body>
+</html>
